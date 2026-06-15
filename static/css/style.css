@@ -441,6 +441,163 @@ body {
   color: var(--danger);
 }
 
+/* ── Formula & Learning ── */
+.learning-panel {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(30, 42, 58, 0.95) 100%);
+}
+
+.formula-card {
+  background: rgba(13, 17, 23, 0.6);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.formula-card.mode-info {
+  border-left-color: var(--warning);
+}
+
+.formula-card-header {
+  padding: 0.5rem 0.85rem;
+  background: rgba(59, 130, 246, 0.12);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-light);
+}
+
+.formula-card-body {
+  padding: 0.75rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.formula-card-body p {
+  margin-bottom: 0.5rem;
+}
+
+.formula-card-body ol,
+.formula-card-body ul {
+  margin: 0.4rem 0 0.4rem 1.25rem;
+}
+
+.formula-block {
+  background: var(--mono-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.formula-block code {
+  display: inline-block;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.9rem;
+  color: #fde68a;
+  margin: 0.15rem 0;
+}
+
+.formula-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-light);
+  margin-bottom: 0.35rem;
+}
+
+.formula-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 0.35rem;
+}
+
+.formula-rules {
+  list-style: disc;
+  margin-left: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.formula-rules li {
+  margin-bottom: 0.25rem;
+}
+
+.formula-instance {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px dashed rgba(96, 165, 250, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  margin: 0.65rem 0;
+  font-size: 0.85rem;
+}
+
+.formula-instance code {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  color: #fde68a;
+  font-size: 0.88rem;
+}
+
+.shift-table-wrap code {
+  display: block;
+  margin: 0.35rem 0;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  color: #86efac;
+  font-size: 0.85rem;
+}
+
+.sbox-formulas-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.sbox-formula-item {
+  background: var(--mono-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.sbox-formula-item strong {
+  color: var(--accent-light);
+}
+
+.sbox-calc {
+  color: var(--text-secondary);
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.sbox-calc strong {
+  color: var(--success);
+}
+
+.calc-cell {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.78rem;
+  color: #fde68a;
+}
+
+.round-body h5 {
+  color: var(--warning);
+  font-size: 0.88rem;
+  margin: 1rem 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.round-body h5:first-of-type {
+  margin-top: 0.5rem;
+}
+
 .footer {
   text-align: center;
   padding: 1.5rem;
@@ -467,7 +624,8 @@ body {
 @media (max-width: 1279px) {
   .form-grid,
   .tabs-layout,
-  .output-grid {
+  .output-grid,
+  .sbox-formulas-list {
     grid-template-columns: 1fr;
   }
 

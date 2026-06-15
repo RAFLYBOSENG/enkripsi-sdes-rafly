@@ -138,6 +138,8 @@ const DesEngine = (function () {
         input: bitsToString(block),
         row: row,
         col: col,
+        rowCalc: `${block[0]}×2 + ${block[5]} = ${row}`,
+        colCalc: `${block[1]}×8 + ${block[2]}×4 + ${block[3]}×2 + ${block[4]} = ${col}`,
         outputDecimal: val,
         output: bitsToString(valBits)
       });

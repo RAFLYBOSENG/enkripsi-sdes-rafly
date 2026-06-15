@@ -20,6 +20,12 @@
   </header>
 
   <main class="container">
+    <section class="panel learning-panel">
+      <h2>Panduan Rumus DES</h2>
+      <p class="section-desc">Setiap langkah di bawah dilengkapi rumus dan aturan perhitungan agar Anda dapat mempelajari algoritma secara mandiri.</p>
+      <div id="learning-overview"></div>
+    </section>
+
     <section class="panel input-panel">
       <h2>Input &amp; Kontrol</h2>
       <form id="des-form">
@@ -79,13 +85,13 @@
       <div class="tabs-layout">
         <div class="panel">
           <h2>Key Schedule</h2>
-          <p class="section-desc">Pembangkitan 16 subkunci (K1–K16): PC-1 → C0/D0 → Left Shift → PC-2</p>
+          <p class="section-desc">Rumus: K⁺=PC-1(K) → C₀/D₀ → LS → PC-2 → K₁…K₁₆</p>
           <div id="key-schedule" class="steps-container"></div>
         </div>
 
         <div class="panel">
           <h2>Proses Enkripsi / Dekripsi</h2>
-          <p class="section-desc">IP → 16 Round Feistel (E, XOR, S-Box, P, Swap) → IP⁻¹</p>
+          <p class="section-desc">Rumus: X⁺=IP(X) → L/R Feistel → IP⁻¹(R₁₆‖L₁₆)</p>
           <div id="process-steps" class="steps-container"></div>
         </div>
       </div>
@@ -97,6 +103,7 @@
   </footer>
 
   <script src="{{ url_for('static', filename='js/des-tables.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/des-formulas.js') }}"></script>
   <script src="{{ url_for('static', filename='js/des-core.js') }}"></script>
   <script src="{{ url_for('static', filename='js/des-ui.js') }}"></script>
 </body>
