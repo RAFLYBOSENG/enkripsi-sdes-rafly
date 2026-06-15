@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Algoritma DES</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🔐</span>
+        <div>
+          <h1>Simulasi Algoritma DES</h1>
+          <p class="subtitle">Data Encryption Standard — Visualisasi Lengkap Key Schedule &amp; Feistel Network</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel input-panel">
+      <h2>Input &amp; Kontrol</h2>
+      <form id="des-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-data">Plaintext / Ciphertext (64-bit)</label>
+            <input type="text" id="input-data" placeholder="Biner atau Hex, contoh: 0123456789ABCDEF">
+            <span class="hint">Format: heksadesimal (16 karakter) atau biner (64 bit)</span>
+          </div>
+          <div class="form-group">
+            <label for="input-key">Kunci (64-bit)</label>
+            <input type="text" id="input-key" placeholder="Biner atau Hex, contoh: 133457799BBCDFF1">
+            <span class="hint">Kunci 64-bit (56 bit efektif + 8 parity bit)</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <fieldset class="mode-fieldset">
+            <legend>Mode Operasi</legend>
+            <label class="radio-label">
+              <input type="radio" name="mode" id="mode-encrypt" value="encrypt" checked>
+              Enkripsi
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="mode" id="mode-decrypt" value="decrypt">
+              Dekripsi
+            </label>
+          </fieldset>
+
+          <div class="btn-group">
+            <button type="button" id="btn-process" class="btn btn-primary">Proses</button>
+            <button type="button" id="btn-roundtrip" class="btn btn-secondary">Round-Trip Test</button>
+            <button type="button" id="btn-reset" class="btn btn-outline">Reset / Clear</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="error-box" class="error-box" role="alert"></div>
+    </section>
+
+    <section id="result-section" class="result-section">
+      <div class="panel output-panel">
+        <h2>Output</h2>
+        <div class="output-grid">
+          <div class="output-item">
+            <label>Hasil (Biner)</label>
+            <div id="output-binary" class="output-value mono">—</div>
+          </div>
+          <div class="output-item">
+            <label>Hasil (Heksadesimal)</label>
+            <div id="output-hex" class="output-value hex">—</div>
+          </div>
+        </div>
+        <div id="roundtrip-result"></div>
+      </div>
+
+      <div class="tabs-layout">
+        <div class="panel">
+          <h2>Key Schedule</h2>
+          <p class="section-desc">Pembangkitan 16 subkunci (K1–K16): PC-1 → C0/D0 → Left Shift → PC-2</p>
+          <div id="key-schedule" class="steps-container"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Proses Enkripsi / Dekripsi</h2>
+          <p class="section-desc">IP → 16 Round Feistel (E, XOR, S-Box, P, Swap) → IP⁻¹</p>
+          <div id="process-steps" class="steps-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Simulasi Edukasi DES — Ethical Hacking &copy; 2026</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/des-tables.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/des-core.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/des-ui.js') }}"></script>
+</body>
+</html>
