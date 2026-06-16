@@ -136,6 +136,21 @@ body {
   margin-top: 0.35rem;
 }
 
+.input-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.input-meta strong {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  color: var(--text-primary);
+}
+
 .form-row {
   display: flex;
   align-items: center;

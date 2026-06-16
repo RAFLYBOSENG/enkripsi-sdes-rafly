@@ -34,11 +34,19 @@
             <label for="input-data">Plaintext / Ciphertext (64-bit)</label>
             <input type="text" id="input-data" placeholder="Biner atau Hex, contoh: 0123456789ABCDEF">
             <span class="hint">Format: heksadesimal (16 karakter) atau biner (64 bit)</span>
+            <div class="input-meta">
+              <span>Plaintext HEX:</span>
+              <strong id="input-data-hex">—</strong>
+            </div>
           </div>
           <div class="form-group">
             <label for="input-key">Kunci (64-bit)</label>
             <input type="text" id="input-key" placeholder="Biner atau Hex, contoh: 133457799BBCDFF1">
             <span class="hint">Kunci 64-bit (56 bit efektif + 8 parity bit)</span>
+            <div class="input-meta">
+              <span>Kunci HEX:</span>
+              <strong id="input-key-hex">—</strong>
+            </div>
           </div>
         </div>
 

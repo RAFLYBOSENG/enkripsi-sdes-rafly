@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultSection = document.getElementById('result-section');
   const outputBinary = document.getElementById('output-binary');
   const outputHex = document.getElementById('output-hex');
+  const inputDataHex = document.getElementById('input-data-hex');
+  const inputKeyHex = document.getElementById('input-key-hex');
   const keyScheduleContainer = document.getElementById('key-schedule');
   const processContainer = document.getElementById('process-steps');
   const roundTripResult = document.getElementById('roundtrip-result');
@@ -275,11 +277,15 @@ document.addEventListener('DOMContentLoaded', () => {
       resultSection.classList.add('visible');
       outputBinary.textContent = formatBits(result.outputBinary, 8);
       outputHex.textContent = result.outputHex;
+      inputDataHex.textContent = result.inputHex;
+      inputKeyHex.textContent = result.keyHex;
       renderKeySchedule(result.keySchedule);
       renderProcessSteps(result.process, result.mode);
       resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
       showError(err.message);
+      inputDataHex.textContent = '—';
+      inputKeyHex.textContent = '—';
     }
   }
 
@@ -288,6 +294,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const test = DesEngine.roundTripTest(inputField.value, keyField.value);
       resultSection.classList.add('visible');
+      inputDataHex.textContent = test.encrypted.inputHex;
+      inputKeyHex.textContent = test.encrypted.keyHex;
       renderKeySchedule(test.encrypted.keySchedule);
       renderProcessSteps(test.encrypted.process, 'encrypt');
       outputBinary.textContent = formatBits(test.encrypted.outputBinary, 8);
@@ -308,6 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
       resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
       showError(err.message);
+      inputDataHex.textContent = '—';
+      inputKeyHex.textContent = '—';
     }
   }
 
@@ -322,8 +332,12 @@ document.addEventListener('DOMContentLoaded', () => {
     roundTripResult.innerHTML = '';
     outputBinary.textContent = '—';
     outputHex.textContent = '—';
+    inputDataHex.textContent = '—';
+    inputKeyHex.textContent = '—';
   }
 
   inputField.value = '0123456789ABCDEF';
   keyField.value = '133457799BBCDFF1';
+  inputDataHex.textContent = '0123456789ABCDEF';
+  inputKeyHex.textContent = '133457799BBCDFF1';
 });
